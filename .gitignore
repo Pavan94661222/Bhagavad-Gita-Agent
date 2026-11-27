@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment variables (never commit secrets)
+.env
+.env.local
+
+# Runtime user data
+data/checkins.json
+data/history.json
+data/favorites.json
+data/journal.json
+
+# Netlify
+.netlify/
+
+# OS files
+.DS_Store
+Thumbs.db

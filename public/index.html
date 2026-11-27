@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🕉️ Bhagavad Gita — Daily Wisdom</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Noto+Sans+Kannada:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#3b2413;
+    --ink-soft:#7a5b3c;
+    --saffron:#d97706;
+    --saffron-deep:#b45309;
+    --cream:#fdf8f1;
+    --line:#f1e0c6;
+  }
+  *{ -webkit-tap-highlight-color: transparent; }
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Poppins',system-ui,sans-serif;
+    min-height:100vh;
+  }
+  .bg-decor{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(55rem 55rem at 112% -12%, rgba(245,158,11,.14), transparent 62%),
+      radial-gradient(50rem 50rem at -12% 112%, rgba(180,83,9,.12), transparent 62%);
+  }
+  .gita{ font-family:'Crimson Text',serif; }
+  .kn{ font-family:'Noto Sans Kannada','Poppins',sans-serif; line-height:1.85; }
+  .surface{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:1.5rem;
+    box-shadow:0 18px 40px -30px rgba(120,72,10,.65);
+  }
+  .surface-flat{ background:#fff; border:1px solid var(--line); border-radius:1.25rem; }
+  .brand-gradient{ background:linear-gradient(120deg,#f59e0b 0%,#d97706 55%,#b45309 100%); }
+  .text-gradient{
+    background:linear-gradient(120deg,#d97706,#92400e);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  /* tabs */
+  .tab-btn{
+    display:flex; align-items:center; gap:.5rem;
+    padding:.6rem 1rem; border-radius:1rem;
+    font-size:.875rem; font-weight:500; color:var(--ink-soft);
+    border:1px solid transparent; transition:.2s; white-space:nowrap;
+  }
+  .tab-btn:hover{ background:#fff7ec; color:var(--saffron-deep); }
+  .tab-btn.active{ background:#fff; color:var(--saffron-deep); border-color:var(--line); box-shadow:0 10px 24px -20px rgba(120,72,10,.9); }
+  .tab-btn i{ font-size:.9rem; }
+
+  /* buttons */
+  .btn{ display:inline-flex; align-items:center; gap:.45rem; font-weight:500; border-radius:.9rem; padding:.55rem .95rem; font-size:.85rem; transition:.18s; border:1px solid transparent; cursor:pointer; }
+  .btn:disabled{ opacity:.55; cursor:not-allowed; }
+  .btn-primary{ background:linear-gradient(120deg,#f59e0b,#d97706); color:#fff; box-shadow:0 12px 22px -14px rgba(217,119,6,.95); }
+  .btn-primary:hover:not(:disabled){ transform:translateY(-1px); }
+  .btn-ghost{ background:#fff; border-color:var(--line); color:var(--ink-soft); }
+  .btn-ghost:hover{ background:#fffaf2; color:var(--saffron-deep); border-color:#e8cfa8; }
+  .btn-sm{ padding:.35rem .65rem; font-size:.75rem; border-radius:.7rem; }
+  .btn.is-active{ background:#fef3c7; border-color:#fcd34d; color:#92400e; }
+
+  /* chips */
+  .chip{
+    border:1px solid var(--line); background:#fff; color:var(--ink-soft);
+    border-radius:999px; padding:.45rem 1rem; font-size:.85rem; cursor:pointer; transition:.18s;
+  }
+  .chip:hover{ border-color:#e8cfa8; background:#fffaf2; }
+  .chip.active{ background:#fef3c7; border-color:#fbbf24; color:#92400e; font-weight:500; }
+  .tag{ background:#fff7ec; color:#a16207; border:1px solid #f6e3c4; border-radius:999px; padding:.15rem .6rem; font-size:.7rem; }
+
+  /* verse card */
+  .verse-card{ position:relative; overflow:hidden; }
+  .verse-card::before{
+    content:''; position:absolute; inset-inline:0; top:0; height:5px;
+    background:linear-gradient(90deg,#fbbf24,#d97706,#fbbf24);
+  }
+  .sloka-text{ font-family:'Crimson Text',serif; font-size:1.6rem; line-height:1.75; color:#78350f; white-space:pre-line; }
+
+  input, textarea, select{ font-family:inherit; }
+  .field{
+    width:100%; border:1.5px solid var(--line); background:#fff; border-radius:1rem;
+    padding:.8rem 1rem; outline:none; transition:.18s; color:var(--ink);
+  }
+  .field:focus{ border-color:#f0b429; box-shadow:0 0 0 4px rgba(251,191,36,.22); }
+
+  /* skeleton */
+  .skeleton{ background:linear-gradient(90deg,#f6ead8 25%,#fdf3e4 37%,#f6ead8 63%); background-size:400% 100%; animation:shimmer 1.4s infinite; border-radius:1rem; }
+  @keyframes shimmer{ 0%{background-position:100% 0} 100%{background-position:0 0} }
+
+  .fade-in{ animation:fadeIn .35s ease both; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+
+  /* breathe */
+  .breathe-circle{
+    width:190px; height:190px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fde68a, #f59e0b 70%);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:600; text-align:center; padding:1rem;
+    box-shadow:0 0 0 12px rgba(251,191,36,.16);
+    transition:transform 4s ease-in-out, box-shadow 4s ease-in-out;
+  }
+  .breathe-circle.in{ transform:scale(1.28); box-shadow:0 0 0 26px rgba(251,191,36,.14); }
+  .breathe-circle.out{ transform:scale(.82); box-shadow:0 0 0 6px rgba(251,191,36,.10); }
+
+  /* toast */
+  #toast{
+    position:fixed; left:50%; bottom:1.6rem; transform:translate(-50%,140%);
+    background:#3b2413; color:#fff; padding:.7rem 1.15rem; border-radius:.9rem;
+    font-size:.85rem; z-index:90; transition:transform .32s cubic-bezier(.22,1,.36,1);
+    box-shadow:0 18px 40px -18px rgba(0,0,0,.5); max-width:min(92vw,26rem);
+  }
+  #toast.show{ transform:translate(-50%,0); }
+
+  .modal{ position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(59,36,19,.5); backdrop-filter:blur(3px); }
+  .modal.hidden{ display:none; }
+  .modal-panel{ max-height:88vh; overflow:auto; }
+
+  ::-webkit-scrollbar{ width:10px; height:10px; }
+  ::-webkit-scrollbar-thumb{ background:#e9d5b5; border-radius:999px; }
+  .hidden{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="bg-decor"></div>
+
+<!-- Header -->
+<header class="relative z-10 brand-gradient text-white shadow-lg">
+  <div class="max-w-6xl mx-auto px-4 py-5 flex flex-wrap items-center gap-4 justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center text-2xl">🕉️</div>
+      <div>
+        <h1 class="text-xl md:text-2xl font-semibold leading-tight">Bhagavad Gita Agent</h1>
+        <p class="text-amber-50/90 text-xs md:text-sm" id="headerDate">Daily wisdom for everyday life</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="bg-white/15 rounded-2xl px-4 py-2 text-center leading-tight">
+        <div class="text-lg font-semibold" id="streakBadge">0</div>
+        <div class="text-[10px] uppercase tracking-wider text-amber-50/80">day streak</div>
+      </div>
+      <button id="breatheOpen" class="btn bg-white/15 text-white hover:bg-white/25" title="Take a one-minute breathing break">
+        <i class="fa-solid fa-spa"></i><span class="hidden sm:inline">Breathe</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Tabs -->
+<nav class="sticky top-0 z-20 bg-[#fdf8f1]/90 backdrop-blur border-b border-[#f1e0c6]">
+  <div class="max-w-6xl mx-auto px-4 py-2 flex gap-1 overflow-x-auto">
+    <button class="tab-btn active" data-view="today"><i class="fa-solid fa-sun"></i>Today</button>
+    <button class="tab-btn" data-view="seek"><i class="fa-solid fa-magnifying-glass"></i>Seek Wisdom</button>
+    <button class="tab-btn" data-view="library"><i class="fa-solid fa-book-open"></i>Library</button>
+    <button class="tab-btn" data-view="saved"><i class="fa-solid fa-bookmark"></i>Saved</button>
+    <button class="tab-btn" data-view="reflect"><i class="fa-solid fa-pen-fancy"></i>Reflect</button>
+  </div>
+</nav>
+
+<main class="relative z-10 max-w-6xl mx-auto px-4 py-6 md:py-8">
+
+  <!-- ══ TODAY ══ -->
+  <section id="view-today" class="view space-y-6">
+    <div id="statsStrip" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+
+    <!-- check-in -->
+    <div class="surface p-6">
+      <div class="flex items-start justify-between gap-4 flex-wrap mb-4">
+        <div>
+          <h2 class="text-lg font-semibold">How is your mind today?</h2>
+          <p class="text-sm text-[#7a5b3c]">Check in honestly — you will get a verse chosen for that feeling, and your daily streak grows.</p>
+        </div>
+        <span id="checkinStatus" class="tag">Not checked in yet</span>
+      </div>
+      <div id="moodChips" class="flex flex-wrap gap-2"></div>
+      <div id="checkinResult" class="mt-5"></div>
+    </div>
+
+    <!-- verse of the day -->
+    <div>
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-semibold flex items-center gap-2"><i class="fa-solid fa-om text-amber-600"></i>Verse of the Day</h2>
+        <span class="text-xs text-[#7a5b3c]" id="votdDate"></span>
+      </div>
+      <div id="votdCard"></div>
+    </div>
+
+    <!-- last 7 days -->
+    <div class="surface p-6">
+      <h2 class="text-lg font-semibold mb-1">Your inner-weather, last 7 days</h2>
+      <p class="text-sm text-[#7a5b3c] mb-4">Patterns are easier to change once you can see them.</p>
+      <div id="moodChart" class="space-y-2"></div>
+    </div>
+  </section>
+
+  <!-- ══ SEEK ══ -->
+  <section id="view-seek" class="view hidden space-y-6">
+    <div class="surface p-6">
+      <h2 class="text-xl font-semibold">What is weighing on your mind?</h2>
+      <p class="text-sm text-[#7a5b3c] mb-5">Describe a situation, a feeling, or a decision. Krishna's counsel is remarkably practical.</p>
+      <div class="flex flex-col md:flex-row gap-3">
+        <input id="seekInput" class="field md:flex-1" placeholder="e.g. I am anxious about my exam results / I lost my temper at work">
+        <button id="seekBtn" class="btn btn-primary justify-center px-7 py-3 text-base">
+          <i class="fa-solid fa-dharmachakra"></i> Get Wisdom
+        </button>
+      </div>
+      <div id="seekChips" class="flex flex-wrap gap-2 mt-4"></div>
+    </div>
+
+    <div id="seekResult"></div>
+
+    <div class="surface p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold">Recent guidance</h2>
+        <button id="clearHistory" class="btn btn-ghost btn-sm"><i class="fa-regular fa-trash-can"></i> Clear</button>
+      </div>
+      <div id="seekHistory" class="space-y-2"></div>
+    </div>
+  </section>
+
+  <!-- ══ LIBRARY ══ -->
+  <section id="view-library" class="view hidden space-y-6">
+    <div class="surface p-6">
+      <h2 class="text-xl font-semibold">The verse library</h2>
+      <p class="text-sm text-[#7a5b3c] mb-4">Works fully offline — every verse has Sanskrit, English and Kannada.</p>
+      <input id="libSearch" class="field" placeholder="Search by feeling, word, or chapter — e.g. anger, 2.47, ಶಾಂತಿ">
+      <p id="libCount" class="text-xs text-[#7a5b3c] mt-3"></p>
+    </div>
+    <div id="libGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+  </section>
+
+  <!-- ══ SAVED ══ -->
+  <section id="view-saved" class="view hidden space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-xl font-semibold">Saved verses</h2>
+      <span id="savedCount" class="tag">0</span>
+    </div>
+    <div id="savedGrid" class="space-y-4"></div>
+  </section>
+
+  <!-- ══ REFLECT ══ -->
+  <section id="view-reflect" class="view hidden space-y-6">
+    <div class="surface p-6">
+      <h2 class="text-xl font-semibold">Reflection journal</h2>
+      <p class="text-sm text-[#7a5b3c] mb-5">Write one honest line about today. Reflection is what turns reading into real change.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+        <select id="reflectVerse" class="field"></select>
+        <select id="reflectMood" class="field"></select>
+      </div>
+      <textarea id="reflectText" rows="4" class="field" placeholder="Today I noticed…"></textarea>
+      <div class="flex justify-end mt-3">
+        <button id="reflectSave" class="btn btn-primary px-6 py-3"><i class="fa-solid fa-feather-pointed"></i> Save reflection</button>
+      </div>
+    </div>
+    <div id="journalList" class="space-y-3"></div>
+  </section>
+</main>
+
+<footer class="relative z-10 text-center text-xs text-[#a1846a] py-8">
+  <p>🕉️ Bhagavad Gita Agent • Wisdom in English &amp; ಕನ್ನಡ • Built for daily life</p>
+</footer>
+
+<!-- Verse detail modal -->
+<div id="detailModal" class="modal hidden">
+  <div class="modal-panel surface w-full max-w-3xl">
+    <div class="flex items-center justify-between p-5 border-b border-[#f1e0c6] sticky top-0 bg-white rounded-t-3xl z-10">
+      <h3 class="font-semibold" id="detailTitle">Verse</h3>
+      <button id="detailClose" class="btn btn-ghost btn-sm"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="detailBody" class="p-5"></div>
+  </div>
+</div>
+
+<!-- Breathe modal -->
+<div id="breatheModal" class="modal hidden">
+  <div class="modal-panel surface w-full max-w-md p-7 text-center">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-semibold text-left">One-minute calm<br><span class="text-xs font-normal text-[#7a5b3c]">Box breathing • 4 in · 4 hold · 4 out · 4 hold</span></h3>
+      <button id="breatheClose" class="btn btn-ghost btn-sm"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="flex justify-center py-6">
+      <div id="breatheCircle" class="breathe-circle"><span id="breathePhase">Ready</span></div>
+    </div>
+    <p class="text-sm text-[#7a5b3c] mb-4">Cycles completed: <span id="breatheCycles" class="font-semibold text-[#b45309]">0</span></p>
+    <button id="breatheToggle" class="btn btn-primary px-6 py-3 justify-center w-full"><i class="fa-solid fa-play"></i> Begin</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
