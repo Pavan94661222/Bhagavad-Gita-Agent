@@ -26,7 +26,8 @@ function esc(value) {
 }
 
 async function api(path, options = {}) {
-  const res = await fetch(path, { headers: { 'Content-Type': 'application/json' }, ...options });
+  const base = window.__API_BASE__ || '';
+  const res = await fetch(base + path, { headers: { 'Content-Type': 'application/json' }, ...options });
   const payload = await res.json().catch(() => ({}));
   if (!res.ok || payload.success === false) throw new Error(payload.error || `Request failed (${res.status})`);
   return payload;

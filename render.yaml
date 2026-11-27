@@ -1,0 +1,25 @@
+# Render Blueprint — deploys the Express backend (API + persistence + 7 AM scheduler)
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: bhagavad-gita-agent
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/config
+    envVars:
+      # Secrets — set these in the Render dashboard (not committed).
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TEXTMEBOT_API_KEY
+        sync: false
+      - key: WHATSAPP_PHONE
+        sync: false
+      # Timezone used by the 7 AM scheduler (change to your zone if different).
+      - key: TZ
+        value: Asia/Kolkata
+      - key: DAILY_SEND_HOUR
+        value: "7"
+      - key: NODE_VERSION
+        value: "24"
